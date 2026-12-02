@@ -1,7 +1,6 @@
--- If you want insert `(` after select function or method item
-local cmp_autopairs = require('nvim-autopairs.completion.cmp')
-local cmp = require('cmp')
-cmp.event:on(
-  'confirm_done',
-  cmp_autopairs.on_confirm_done()
-)
+require("nvim-autopairs").setup({})
+
+local autopairs_completion = require("nvim-autopairs.completion.cmp")
+local completion = require("cmp")
+
+completion.event:on("confirm_done", autopairs_completion.on_confirm_done())

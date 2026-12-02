@@ -3,7 +3,8 @@ require('oil').setup {
     'icon',
   },
 
-  default_file_explorer = false,
+  -- Take over directory buffers so `nvim .` opens Oil instead of netrw.
+  default_file_explorer = true,
 
   keymaps = {
     ['<M-l>'] = 'actions.select',

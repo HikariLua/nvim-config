@@ -1,59 +1,12 @@
 return {
   "nvim-neorg/neorg",
-  dependencies = { "vhyrro/luarocks.nvim" },
   version = "*",
+  lazy = false,
+  dependencies = {
+    "nvim-neorg/tree-sitter-norg",
+    "nvim-neorg/tree-sitter-norg-meta",
+  },
   config = function()
-    require("neorg").setup {
-      load = {
-        ["core.defaults"] = {},
-        ["core.concealer"] = {
-          config = {
-            icons = {
-              heading = {
-                icons = { "🌺", "🌸", "🌹", "💞", "🌼", "💓", "💘", "🌒" }
-              },
-              list = {
-                icons = { "♥️" }
-              }
-            },
-
-          }
-        },
-        ["core.keybinds"] = {
-          config = {
-            hook = function(keybinds)
-              local leader = keybinds.leader
-              keybinds.remap("norg", "n", "<Leader>a", "za")
-            end,
-          }
-        },
-        ["core.dirman"] = {
-          config = {
-            workspaces = {
-              notes = "~/hikari.d/notes/hikari-norg",
-            },
-            default_workspace = "notes",
-          },
-        },
-      },
-    }
-
-    vim.wo.foldlevel = 0
-    vim.wo.conceallevel = 2
+    require("settings.neorg")
   end,
 }
---   config = function()
---     require("neorg").setup {
---       load = {
---         ["core.defaults"] = {},  -- Loads default behaviour
---         ["core.concealer"] = {}, -- Adds pretty icons to your documents
---         ["core.dirman"] = {      -- Manages Neorg workspaces
---           config = {
---             workspaces = {
---               notes = "~/notes",
---             },
---           },
---         },
---       },
---     }
---   end,

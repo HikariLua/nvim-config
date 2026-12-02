@@ -1,25 +1,17 @@
--- Fuzzy Finder (files, lsp, etc)
 return {
   {
-    'nvim-telescope/telescope.nvim',
-    branch = '0.1.x',
+    "nvim-telescope/telescope.nvim",
+    version = "*", -- Follow the latest stable Telescope release.
     dependencies = {
-      'nvim-lua/plenary.nvim',
-      'nvim-tree/nvim-web-devicons'
+      "nvim-lua/plenary.nvim",
+      "nvim-tree/nvim-web-devicons",
     },
   },
-
-  -- Fuzzy Finder Algorithm which requires local dependencies to be built.
-  -- Only load if `make` is available. Make sure you have the system
-  -- requirements installed.
   {
-    'nvim-telescope/telescope-fzf-native.nvim',
-    -- NOTE: If you are having trouble with this installation,
-    --       refer to the README for telescope-fzf-native for more instructions.
-    build = 'make',
+    "nvim-telescope/telescope-fzf-native.nvim",
+    build = "make",
     cond = function()
-      return vim.fn.executable 'make' == 1
+      return vim.fn.executable("make") == 1
     end,
   },
 }
-

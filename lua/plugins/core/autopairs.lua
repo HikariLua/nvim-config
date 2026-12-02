@@ -1,4 +1,7 @@
 return {
-  'windwp/nvim-autopairs',
-  config = function() require("nvim-autopairs").setup {} end
+  "windwp/nvim-autopairs",
+  dependencies = { "hrsh7th/nvim-cmp" },
+  config = function()
+    require("settings.autopairs")
+  end,
 }
